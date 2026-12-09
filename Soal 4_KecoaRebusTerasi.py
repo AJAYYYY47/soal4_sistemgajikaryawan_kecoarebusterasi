@@ -1,5 +1,7 @@
 import os
 
+# === 1. KONSTANTA & LIST WAJIB ===
+# Aturan penggajian bulanan (ubah di sini saat demo)
 WORKING_DAYS = 22
 TRANSPORT_RATE = 25000
 OVERTIME_RATE = 30000
@@ -9,8 +11,10 @@ SP1_LATE_THRESHOLD = 3
 ATTENDANCE_BONUS = 300000
 BPJS_RATE = 0.02
 
+# Lokasi file .txt di folder yang sama dengan skrip
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_karyawan.txt")
 
+# Data jabatan: [nama_jabatan, gaji_pokok, tunjangan_jabatan]
 positions = [
     ["Staff", 4400000, 500000],
     ["Supervisor", 6600000, 1000000],
@@ -18,6 +22,7 @@ positions = [
 ]
 
 
+# === 2. DATA AWAL & FILE .TXT ===
 def format_rupiah(amount):
     """Format integer amount as Rupiah with dot thousand separators (e.g., Rp4.400.000)."""
     return f"Rp{int(round(amount)):,}".replace(",", ".")
@@ -74,6 +79,8 @@ def save_employees(filepath, employees):
             file.write(row)
 
 
+# === 3. VALIDASI INPUT ===
+# Loop ulang sampai user memasukkan bilangan bulat valid sesuai rentang (anti-crash)
 def get_valid_int(prompt, min_val, max_val):
     """Prompt user for a valid integer within [min_val, max_val] without crashing."""
     while True:
@@ -123,6 +130,8 @@ def get_valid_employee_id(employees):
         return emp_id
 
 
+# === 4. LOGIKA PERHITUNGAN ===
+# Satu function terpusat untuk slip gaji (Menu 4) dan rekap (Menu 5)
 def calculate_salary(employee):
     """
     Calculate all salary components for an employee following Bagian E rules.
@@ -134,6 +143,7 @@ def calculate_salary(employee):
     absent_days = WORKING_DAYS - days_present
     absent_deduction = round(absent_days * (base_salary / WORKING_DAYS))
 
+    # Tunjangan: >=20 hari penuh, 15-19 hari 50%, <15 hari 0%
     if days_present >= 20:
         allowance_pct = 100
         allowance = position_allowance
@@ -146,6 +156,7 @@ def calculate_salary(employee):
 
     transport = days_present * TRANSPORT_RATE
 
+    # Manager tidak mendapat lembur; jabatan lain maksimal 20 jam dibayar
     if position_name == "Manager":
         paid_overtime = 0
         overtime_pay = 0
@@ -199,6 +210,7 @@ def update_payslip_record(payslips, emp_id, gross, deductions, net_salary):
     payslips.append([emp_id, gross, deductions, net_salary])
 
 
+# === 5. FITUR MENU ===
 def show_menu():
     """Display main application menu."""
     print("\n=== SISTEM PENGGAJIAN KARYAWAN ===")
@@ -409,6 +421,7 @@ def search_employees(employees):
     print("-" * 68)
 
 
+# === 6. PROGRAM UTAMA ===
 def main():
     """Main program loop."""
     employees = load_employees(DATA_FILE)
