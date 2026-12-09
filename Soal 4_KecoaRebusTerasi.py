@@ -1,6 +1,6 @@
 import os
 
-# === 1. KONSTANTA & LIST WAJIB ===
+# 1. KONSTANTA & LIST WAJIB
 # Aturan penggajian bulanan (ubah di sini saat demo)
 WORKING_DAYS = 22
 TRANSPORT_RATE = 25000
@@ -22,7 +22,7 @@ positions = [
 ]
 
 
-# === 2. DATA AWAL & FILE .TXT ===
+# 2. DATA AWAL & FILE .TXT
 def format_rupiah(amount):
     """Format integer amount as Rupiah with dot thousand separators (e.g., Rp4.400.000)."""
     return f"Rp{int(round(amount)):,}".replace(",", ".")
@@ -79,7 +79,7 @@ def save_employees(filepath, employees):
             file.write(row)
 
 
-# === 3. VALIDASI INPUT ===
+# 3. VALIDASI INPUT
 # Loop ulang sampai user memasukkan bilangan bulat valid sesuai rentang (anti-crash)
 def get_valid_int(prompt, min_val, max_val):
     """Prompt user for a valid integer within [min_val, max_val] without crashing."""
@@ -130,7 +130,7 @@ def get_valid_employee_id(employees):
         return emp_id
 
 
-# === 4. LOGIKA PERHITUNGAN ===
+# 4. LOGIKA PERHITUNGAN
 # Satu function terpusat untuk slip gaji (Menu 4) dan rekap (Menu 5)
 def calculate_salary(employee):
     """
@@ -210,7 +210,7 @@ def update_payslip_record(payslips, emp_id, gross, deductions, net_salary):
     payslips.append([emp_id, gross, deductions, net_salary])
 
 
-# === 5. FITUR MENU ===
+# 5. FITUR MENU
 def show_menu():
     """Display main application menu."""
     print("\n=== SISTEM PENGGAJIAN KARYAWAN ===")
@@ -421,7 +421,7 @@ def search_employees(employees):
     print("-" * 68)
 
 
-# === 6. PROGRAM UTAMA ===
+# 6. PROGRAM UTAMA
 def main():
     """Main program loop."""
     employees = load_employees(DATA_FILE)
