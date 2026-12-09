@@ -12,7 +12,7 @@ ATTENDANCE_BONUS = 300000
 BPJS_RATE = 0.02
 
 # Lokasi file .txt di folder yang sama dengan skrip
-DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_karyawan.txt")
+DATA_FILE = "data_karyawan.txt"
 
 # Data jabatan: [nama_jabatan, gaji_pokok, tunjangan_jabatan]
 positions = [
