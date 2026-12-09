@@ -219,7 +219,7 @@ def show_menu():
     print("3. Input / ubah presensi")
     print("4. Cetak slip gaji")
     print("5. Rekap penggajian")
-    print("6. Cari karyawan (Bonus)")
+    print("6. Cari karyawan")
     print("0. Keluar")
 
 
